@@ -1,0 +1,14 @@
+export type CoffeeProduct = {
+  id: string; slug: string; name: string; category: string; price: number;
+  image: string; origin: string; notes: string; roast: string; description: string;
+  weight: string; grind: string; stock: number;
+};
+export const products: CoffeeProduct[] = [
+  { id:"p1", slug:"ethiopia-guji", name:"Ethiopia Guji", category:"Filter Coffee", price:690, image:"https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=85", origin:"Guji, Ethiopia", notes:"Jasmine · Peach · Bergamot", roast:"Light", description:"A bright and expressive cup with floral aromatics and a delicate, tea-like finish.", weight:"200g", grind:"Whole Bean", stock:24 },
+  { id:"p2", slug:"colombia-huila", name:"Colombia Huila", category:"Single Origin", price:590, image:"https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=1000&q=85", origin:"Huila, Colombia", notes:"Red Apple · Caramel · Cocoa", roast:"Medium", description:"Sweet, balanced and beautifully structured. An everyday specialty coffee with character.", weight:"200g", grind:"Whole Bean", stock:18 },
+  { id:"p3", slug:"house-espresso", name:"House Espresso No.01", category:"Espresso", price:520, image:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1000&q=85", origin:"Brazil · Colombia", notes:"Dark Chocolate · Almond · Toffee", roast:"Medium-Dark", description:"Our signature espresso blend, crafted for a rich body and a lingering chocolate finish.", weight:"250g", grind:"Whole Bean", stock:30 },
+  { id:"p4", slug:"kenya-kirinyaga", name:"Kenya Kirinyaga", category:"Limited Edition", price:850, image:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000&q=85", origin:"Kirinyaga, Kenya", notes:"Blackcurrant · Hibiscus · Citrus", roast:"Light", description:"A limited seasonal lot with vivid fruit character, sparkling acidity and a clean finish.", weight:"150g", grind:"Whole Bean", stock:8 },
+  { id:"p5", slug:"brazil-natural", name:"Brazil Natural", category:"Whole Bean Coffee", price:480, image:"https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000&q=85", origin:"Cerrado, Brazil", notes:"Hazelnut · Milk Chocolate · Fig", roast:"Medium", description:"Comforting sweetness and a rounded body, ideal for espresso or milk-based drinks.", weight:"250g", grind:"Whole Bean", stock:42 },
+  { id:"p6", slug:"brew-kit", name:"Essential Brew Kit", category:"Coffee Accessories", price:1290, image:"https://images.unsplash.com/photo-1498804103079-a6351b050096?w=1000&q=85", origin:"X Coffee Lab Selection", notes:"Precision · Clarity · Ritual", roast:"—", description:"A considered collection of brewing essentials for a better daily coffee ritual.", weight:"1 set", grind:"—", stock:12 }
+];
+export const categories = ["All", "Whole Bean Coffee", "Espresso", "Filter Coffee", "Single Origin", "Limited Edition", "Coffee Accessories"];

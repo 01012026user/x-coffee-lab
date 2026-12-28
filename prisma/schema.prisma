@@ -1,0 +1,115 @@
+generator client { provider = "prisma-client-js" }
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole { ADMIN CUSTOMER }
+enum ProductStatus { ACTIVE DRAFT ARCHIVED }
+enum PaymentStatus { PENDING PAID FAILED REFUNDED }
+enum OrderStatus { PENDING CONFIRMED PROCESSING SHIPPED DELIVERED CANCELLED }
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  passwordHash String @map("password_hash")
+  name String
+  role UserRole @default(CUSTOMER)
+  createdAt DateTime @default(now()) @map("created_at")
+  carts Cart[]
+  @@map("users")
+}
+model Category {
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  description String?
+  products Product[]
+  @@map("categories")
+}
+model Product {
+  id String @id @default(cuid())
+  categoryId String @map("category_id")
+  category Category @relation(fields: [categoryId], references: [id])
+  name String
+  slug String @unique
+  description String
+  price Decimal @db.Decimal(10,2)
+  imageUrl String @map("image_url")
+  origin String?
+  processing String?
+  roastLevel String? @map("roast_level")
+  tastingNotes String? @map("tasting_notes")
+  stockQuantity Int @default(0) @map("stock_quantity")
+  status ProductStatus @default(ACTIVE)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  variants ProductVariant[]
+  @@index([categoryId, status])
+  @@map("products")
+}
+model ProductVariant {
+  id String @id @default(cuid())
+  productId String @map("product_id")
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku String @unique
+  weight String
+  grindType String @map("grind_type")
+  price Decimal @db.Decimal(10,2)
+  stockQuantity Int @default(0) @map("stock_quantity")
+  cartItems CartItem[]
+  orderItems OrderItem[]
+  @@map("product_variants")
+}
+model Cart {
+  id String @id @default(cuid())
+  sessionId String? @unique @map("session_id")
+  userId String? @map("user_id")
+  user User? @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  items CartItem[]
+  @@map("carts")
+}
+model CartItem {
+  id String @id @default(cuid())
+  cartId String @map("cart_id")
+  cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productVariantId String @map("product_variant_id")
+  variant ProductVariant @relation(fields: [productVariantId], references: [id])
+  quantity Int
+  @@unique([cartId, productVariantId])
+  @@map("cart_items")
+}
+model Order {
+  id String @id @default(cuid())
+  orderNumber String @unique @map("order_number")
+  customerName String @map("customer_name")
+  customerEmail String @map("customer_email")
+  customerPhone String @map("customer_phone")
+  shippingAddress String @map("shipping_address")
+  country String
+  postalCode String @map("postal_code")
+  subtotal Decimal @db.Decimal(10,2)
+  shippingFee Decimal @db.Decimal(10,2) @map("shipping_fee")
+  total Decimal @db.Decimal(10,2)
+  paymentMethod String @map("payment_method")
+  paymentStatus PaymentStatus @default(PENDING) @map("payment_status")
+  orderStatus OrderStatus @default(PENDING) @map("order_status")
+  createdAt DateTime @default(now()) @map("created_at")
+  items OrderItem[]
+  @@index([createdAt, orderStatus])
+  @@map("orders")
+}
+model OrderItem {
+  id String @id @default(cuid())
+  orderId String @map("order_id")
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productVariantId String? @map("product_variant_id")
+  variant ProductVariant? @relation(fields: [productVariantId], references: [id])
+  productName String @map("product_name")
+  unitPrice Decimal @db.Decimal(10,2) @map("unit_price")
+  quantity Int
+  subtotal Decimal @db.Decimal(10,2)
+  @@map("order_items")
+}

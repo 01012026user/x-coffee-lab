@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Footer(){return <footer className="footer"><div><Link href="/" className="brand">X<span>COFFEE</span>LAB<small>BEYOND COFFEE. INTO THE LAB.</small></Link><p>Curiosity in every cup. Crafted for those who look closer.</p></div><div className="footer-links"><Link href="/shop">SHOP COFFEE</Link><a href="/#story">OUR STORY</a><a href="mailto:hello@xcoffeelab.com">CONTACT</a></div><small>© {new Date().getFullYear()} X COFFEE LAB. ALL RIGHTS RESERVED.</small></footer>}
